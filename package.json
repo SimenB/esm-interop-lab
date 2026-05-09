@@ -1,0 +1,34 @@
+{
+  "name": "esm-interop-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "inspect": "node redux-thunk-shape.cjs",
+    "node": "node consumer.mjs",
+    "babel": "babel consumer.mjs -o dist/babel-output.cjs && node dist/babel-output.cjs",
+    "esbuild:module": "esbuild consumer.mjs --bundle --format=esm --outfile=dist/esbuild-module.mjs && node dist/esbuild-module.mjs",
+    "esbuild:main": "esbuild consumer.mjs --bundle --format=esm --main-fields=main --outfile=dist/esbuild-main.mjs && node dist/esbuild-main.mjs",
+    "webpack:module": "webpack --config webpack.config.module.mjs; node dist/webpack-module.cjs",
+    "webpack:main": "webpack --config webpack.config.main.mjs && node dist/webpack-main.cjs",
+    "typescript:cjs": "tsc --project tsconfig.json && node dist-ts/consumer.js",
+    "typescript:esm": "tsc --project tsconfig.esm.json && node dist-ts-esm/consumer.mjs",
+    "jest:cjs": "jest --config jest.config.cjs.mjs --verbose",
+    "jest:esm": "NODE_OPTIONS='--experimental-vm-modules' jest --config jest.config.esm.mjs --verbose",
+    "jest:esm:module": "NODE_OPTIONS='--experimental-vm-modules' jest --config jest.config.esm-module.mjs --verbose",
+    "all": "npm run inspect && echo --- && npm run node && echo --- && npm run babel && echo --- && npm run esbuild:module && echo --- && npm run esbuild:main && echo --- && npm run webpack:module && echo --- && npm run webpack:main && echo --- && npm run typescript:cjs && echo --- && npm run typescript:esm && echo --- && npm run jest:cjs && echo --- && npm run jest:esm && echo --- && npm run jest:esm:module"
+  },
+  "dependencies": {
+    "redux-thunk": "2"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.28.6",
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.5",
+    "babel-jest": "^30.4.1",
+    "esbuild": "latest",
+    "jest": "^30.4.2",
+    "typescript": "latest",
+    "webpack": "latest",
+    "webpack-cli": "latest"
+  }
+}
